@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+telegram.session
+.wwebjs_auth/
+.wwebjs_cache/
+teleprompter.log
+*.js.map

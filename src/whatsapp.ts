@@ -15,6 +15,7 @@ export class WhatsAppForwarder {
             }),
             puppeteer: {
                 headless: true,
+                protocolTimeout: 60000,
                 args: [
                     "--no-sandbox",
                     "--disable-setuid-sandbox",

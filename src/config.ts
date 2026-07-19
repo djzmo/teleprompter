@@ -29,6 +29,8 @@ export const config = {
     },
     whatsapp: {
         groupName: requireEnv("WHATSAPP_GROUP_NAME"),
+        // Optional stable group id (e.g. 1203...@g.us). Prefer this over name lookup.
+        groupId: process.env.WHATSAPP_GROUP_ID || "",
     },
     general: {
         logLevel: process.env.LOG_LEVEL || "info",

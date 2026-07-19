@@ -28,8 +28,20 @@ async function main() {
         process.exit(0);
     };
 
-    process.on("SIGINT", () => shutdown("SIGINT"));
-    process.on("SIGTERM", () => shutdown("SIGTERM"));
+    process.on("SIGINT", () => {
+        void shutdown("SIGINT");
+    });
+    process.on("SIGTERM", () => {
+        void shutdown("SIGTERM");
+    });
+
+    // Prevent hard crashes from unhandled WhatsApp/Puppeteer noise when possible.
+    process.on("unhandledRejection", (reason: any) => {
+        logger.error("Unhandled promise rejection", {
+            error: reason?.message || String(reason),
+            stack: reason?.stack,
+        });
+    });
 
     try {
         // Step 1: Initialize WhatsApp (shows QR code)
@@ -97,6 +109,12 @@ async function main() {
         await new Promise(() => { });
     } catch (error: any) {
         logger.error("Fatal error", { error: error.message, stack: error.stack });
+        try {
+            await telegram.disconnect();
+            await whatsapp.disconnect();
+        } catch {
+            // ignore cleanup errors on fatal path
+        }
         process.exit(1);
     }
 }
